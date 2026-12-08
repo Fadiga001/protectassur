@@ -1,0 +1,68 @@
+# Site ProtectAssur (React + Vite)
+
+Site vitrine de ProtectAssur avec catalogue, demande de devis et tableau de bord d'administration.
+Réalisé par FADIGA ISSOUF.
+
+## Ce que contient le projet
+
+- **Site public** : accueil en mosaïque, gammes, catalogue filtrable, opérateur qui s'équipe au défilement, services, kits par secteur, contact.
+- **Demande de devis** : le visiteur ajoute des produits ou un kit, remplit le formulaire, la demande arrive dans le tableau de bord.
+- **Tableau de bord** (bouton « Tableau de bord » en haut, ou adresse `#tableau-de-bord`) : produits (ajout, modification, photo, publication, mise en vedette, suppression), demandes de devis avec statut, coordonnées du site.
+- **Photos** : 16 photos Pexels libres de droits, listées dans `IMAGES-CREDITS.md`.
+
+## Prérequis
+
+Node.js 18 ou plus récent (https://nodejs.org).
+
+## Commandes
+
+```bash
+npm install          # une seule fois
+npm run dev          # site en local sur http://localhost:5173
+npm run build        # compile dans dist/ (les photos sont déjà incluses)
+npm run preview      # affiche la version compilée
+```
+
+Les 16 photos Pexels sont déjà incluses en WebP léger dans `public/images/` : aucune commande n'est nécessaire pour qu'elles s'affichent. Pour les remplacer par des versions JPG haute définition, lancer `npm run images:hd` (téléchargement depuis Pexels), puis supprimer les `.webp` correspondants. Pour changer une photo, déposer un fichier du même nom dans `public/images/`.
+
+## Déploiement
+
+Le dossier `dist/` est un site statique : il se dépose tel quel sur n'importe quel hébergement.
+
+- **Netlify** : glisser-déposer le dossier `dist/` sur https://app.netlify.com/drop, ou relier le dépôt Git avec la commande `npm run build` et le dossier `dist`.
+- **Vercel** : importer le dépôt, préréglage « Vite », dossier de sortie `dist`.
+- **Hébergeur classique (cPanel, FTP)** : envoyer le contenu de `dist/` dans `public_html/` (ou un sous-dossier : les chemins sont relatifs).
+
+## Avant la mise en ligne
+
+1. **Contenus provisoires** : tout ce qui est hachuré en orange (classe `ph`) est à remplacer : logo, chiffres, coordonnées, mention RCCM, réseaux sociaux. Cherchez `className="ph"` dans `src/`.
+2. **Catalogue** : les produits de `src/data.js` (`SEED`) sont des exemples. Remplacez-les, ou videz la liste et ajoutez les vrais produits depuis le tableau de bord.
+3. **Bandeau « Maquette fonctionnelle »** : à retirer dans `src/App.jsx` (bloc `className="demo"`), et le lien « Tableau de bord » à réserver aux administrateurs (voir ci-dessous).
+
+## Important : données et sécurité en production
+
+Dans cette version, produits, demandes de devis et coordonnées sont enregistrés **dans le navigateur** (`localStorage`, fichier `src/store.js`). Cela suffit pour une démonstration, mais en ligne chaque visiteur verrait ses propres données et le tableau de bord serait ouvert à tous.
+
+Pour la production, il faut :
+
+- une **base de données et une API** (par exemple Supabase, Firebase, ou une petite API Node/PHP) : remplacer la lecture et l'écriture de `src/store.js` par des appels à l'API ;
+- une **connexion administrateur** pour protéger le tableau de bord ;
+- l'**envoi des demandes de devis par e-mail** (fonction `submit` de `QuoteBody` dans `src/App.jsx`) ;
+- le **stockage des photos produits** sur l'hébergement ou un service d'images, au lieu de les garder en base64.
+
+## Structure
+
+```
+src/
+  main.jsx       point d'entrée
+  App.jsx        bascule site / tableau de bord, fiche produit, demande de devis
+  Site.jsx       site public et effets au défilement
+  Admin.jsx      tableau de bord
+  data.js        gammes, catalogue d'exemple, services, secteurs, illustrations
+  photos.js      photos Pexels utilisées
+  store.js       enregistrement des données (localStorage)
+  ui.jsx         petits composants partagés
+  styles.css     styles
+scripts/fetch-images.mjs   téléchargement des photos
+public/images/             photos incluses (WebP)
+```
