@@ -66,3 +66,12 @@ src/
 scripts/fetch-images.mjs   téléchargement des photos
 public/images/             photos incluses (WebP)
 ```
+
+## Version 5 : articles et fiches techniques
+
+- **Une page article par produit** (adresse `#produit/123`) : grande photo avec loupe, marquages décodés en clair (S3, HRO, SR, EN 388…), caractéristiques techniques, aperçu de la fiche, bouton **« Télécharger la fiche technique »** et produits de la même famille.
+- **45 articles créés à partir de `public/fiche technique/`** : la photo de chaque article a été extraite de sa fiche (`public/produits/NN.webp`), l'aperçu de la première page est dans `public/produits/apercus/`. Les données sont dans `src/fiches.js` (modifiable à la main).
+- **Tableau de bord** : dans la fiche d'un produit, « Joindre la fiche technique » (PDF, 25 Mo maximum) puis **« Capturer l'image »** : la page du PDF s'affiche, on trace un cadre autour du produit et il devient la photo de l'article. Cet outil charge pdf.js depuis internet (cdn.jsdelivr.net).
+- **Accueil** : catégories phares, nouveautés qui défilent à l'horizontale, marques distribuées, guides « Conseils de nos experts », formulaire de devis avec secteur d'activité.
+- Pour ajouter une fiche « en dur » : déposer le PDF dans `public/fiche technique/`, puis dans le tableau de bord indiquer son chemin (ex. `fiche technique/XENON.pdf`).
+- En production, les PDF déposés depuis le tableau de bord (gardés dans le navigateur, IndexedDB) doivent être envoyés sur le serveur.

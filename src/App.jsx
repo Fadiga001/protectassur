@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { GAMMES } from './data.js';
+import { GAMMES, SECTEURS } from './data.js';
 import { useStore, today, nf } from './store.js';
-import { ProductPic, Price, StockPill } from './ui.jsx';
+import { ProductPic } from './ui.jsx';
 import Site from './Site.jsx';
 import Admin from './Admin.jsx';
 
@@ -30,23 +30,30 @@ export default function App() {
     return () => { removeEventListener('keydown', k); removeEventListener('hashchange', h); };
   }, []);
   const go = (m) => {
-    setMode(m); setDrawer(false); setModal(null); scrollTo(0, 0);
+    setMode(m); setDrawer(false); setModal(null); setArt(null); scrollTo(0, 0);
     if (m === 'admin') history.replaceState(null, '', '#tableau-de-bord');
-    else if (location.hash === '#tableau-de-bord') history.replaceState(null, '', location.pathname + location.search);
+    else if (location.hash === '#tableau-de-bord' || location.hash.startsWith('#produit/')) history.replaceState(null, '', location.pathname + location.search);
   };
 
-  const byId = (id) => db.products.find((p) => p.id === +id);
-  const openProduct = (id) => {
-    const p = byId(id); if (!p) return;
-    setModal(
-      <div className="mbox" role="dialog" aria-modal="true" aria-label={p.name} style={{ '--c': GAMMES[p.g].c }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', gap: 10, alignItems: 'center' }}><span style={{ color: 'var(--mut)', fontWeight: 600 }}>{p.brand} · {GAMMES[p.g].n}</span><button className="x" autoFocus onClick={() => setModal(null)} aria-label="Fermer">×</button></div>
-        <div className="pimg" style={{ borderRadius: 14, aspectRatio: '16/9' }}><ProductPic p={p} /></div>
-        <h3 style={{ fontSize: 30 }}>{p.name}</h3>
-        <p style={{ margin: 0 }}>{p.desc}</p>
-        <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'center' }}>{p.norm && <span className="std">{p.norm}</span>}<StockPill p={p} /><span className="pr"><Price p={p} /></span></div>
-        <button className="btn b-red" onClick={() => { setBasket((b) => { const l = b.find((x) => x[0] === p.id); return l ? b.map((x) => (x[0] === p.id ? [p.id, x[1] + 1] : x)) : [...b, [p.id, 1]]; }); setModal(null); toast(`« ${p.name} » ajouté à votre demande`); }}>Ajouter à ma demande de devis</button>
-      </div>);
+  // Navigation : #produit/12 ouvre la page article ; toute autre ancre revient à l'accueil
+  const parse = () => { const m = location.hash.match(/^#produit\/(\d+)/); return m ? +m[1] : null; };
+  const [art, setArt] = useState(parse);
+  useEffect(() => {
+    const h = () => {
+      const id = parse();
+      if (id) { setArt(id); setMode('site'); requestAnimationFrame(() => scrollTo(0, 0)); return; }
+      if (location.hash === '#tableau-de-bord') return;
+      setArt((cur) => {
+        if (cur) { const t = location.hash.slice(1); setTimeout(() => { const el = t && document.getElementById(t); if (el) el.scrollIntoView(); else scrollTo(0, 0); }, 60); }
+        return null;
+      });
+    };
+    addEventListener('hashchange', h); return () => removeEventListener('hashchange', h);
+  }, []);
+  const openProduct = (id) => { location.hash = `#produit/${id}`; };
+  const addToQuote = (p, q = 1) => {
+    setBasket((b) => { const l = b.find((x) => x[0] === p.id); return l ? b.map((x) => (x[0] === p.id ? [p.id, x[1] + q] : x)) : [...b, [p.id, q]]; });
+    toast(`« ${p.name} » ajouté à votre demande`);
   };
 
   return (
@@ -60,7 +67,7 @@ export default function App() {
         </div>
       </div>
       {mode === 'site'
-        ? <Site store={store} toast={toast} openProduct={openProduct} openQuote={() => setDrawer(true)} />
+        ? <Site store={store} toast={toast} openProduct={openProduct} openQuote={() => setDrawer(true)} art={art} addToQuote={addToQuote} />
         : <Admin store={store} toast={toast} toSite={() => go('site')} setModal={setModal} />}
       {drawer && <div className="scrim" onClick={() => setDrawer(false)} />}
       <aside className={`drawer ${drawer ? 'open' : ''}`} aria-label="Demande de devis" aria-hidden={!drawer}>
@@ -74,7 +81,7 @@ export default function App() {
 }
 
 function QuoteBody({ db, setDb, basket, setBasket }) {
-  const [f, setF] = useState({ soc: '', nom: '', tel: '', email: '', msg: '' });
+  const [f, setF] = useState({ soc: '', nom: '', tel: '', email: '', sect: '', msg: '' });
   const [err, setErr] = useState('');
   const [sent, setSent] = useState(null);
   const lines = basket.map(([id, q]) => [db.products.find((p) => p.id === id), q]).filter(([p]) => p);
@@ -87,7 +94,7 @@ function QuoteBody({ db, setDb, basket, setBasket }) {
     if (!lines.length && !f.msg.trim()) { setErr('Ajoutez au moins un produit ou décrivez votre besoin.'); return; }
     const id = `DV-${db.seq}`;
     // En production : envoyer la demande à votre API ou par e-mail (voir README).
-    setDb((d) => ({ ...d, seq: d.seq + 1, quotes: [{ id, date: today(), soc: f.soc.trim(), nom: f.nom.trim(), tel: f.tel.trim(), email: f.email.trim(), msg: f.msg.trim(), lines: lines.map(([p, q]) => [p.id, q]), st: 'Nouvelle' }, ...d.quotes] }));
+    setDb((d) => ({ ...d, seq: d.seq + 1, quotes: [{ id, date: today(), soc: f.soc.trim(), nom: f.nom.trim(), tel: f.tel.trim(), email: f.email.trim(), sect: f.sect, msg: f.msg.trim(), lines: lines.map(([p, q]) => [p.id, q]), st: 'Nouvelle' }, ...d.quotes] }));
     setBasket([]); setSent(id);
   };
   if (sent) return <div className="db">
@@ -106,8 +113,9 @@ function QuoteBody({ db, setDb, basket, setBasket }) {
       <div className="full"><label className="f" htmlFor="q-soc">Société</label><input id="q-soc" value={f.soc} onChange={set('soc')} placeholder="Ex. Société Minière du Nord" /></div>
       <div><label className="f" htmlFor="q-nom">Nom et fonction</label><input id="q-nom" value={f.nom} onChange={set('nom')} placeholder="Ex. K. Yao, responsable HSE" /></div>
       <div><label className="f" htmlFor="q-tel">Téléphone ou WhatsApp</label><input id="q-tel" type="tel" value={f.tel} onChange={set('tel')} placeholder="+225 07 00 00 00 00" /></div>
-      <div className="full"><label className="f" htmlFor="q-mail">E-mail</label><input id="q-mail" type="email" value={f.email} onChange={set('email')} placeholder="hse@societe.ci" /></div>
-      <div className="full"><label className="f" htmlFor="q-msg">Précisions</label><textarea id="q-msg" value={f.msg} onChange={set('msg')} placeholder="Tailles, lieu de livraison, délai, maintenance à prévoir…" /></div>
+      <div><label className="f" htmlFor="q-mail">E-mail</label><input id="q-mail" type="email" value={f.email} onChange={set('email')} placeholder="hse@societe.ci" /></div>
+      <div><label className="f" htmlFor="q-sect">Secteur d'activité</label><select id="q-sect" value={f.sect} onChange={set('sect')}><option value="">Choisir…</option>{SECTEURS.map((x) => <option key={x.n}>{x.n}</option>)}<option>Autre</option></select></div>
+      <div className="full"><label className="f" htmlFor="q-msg">Précisions</label><textarea id="q-msg" value={f.msg} onChange={set('msg')} placeholder="Pointures et tailles, quantités, lieu de livraison, délai, produit introuvable dans le catalogue…" /></div>
       {err && <p className="err full">{err}</p>}
       <button className="btn b-red full" type="submit">Envoyer la demande</button>
     </form>
