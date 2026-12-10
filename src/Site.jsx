@@ -74,6 +74,8 @@ export default function Site({ store, toast, openProduct, openQuote, art, addToQ
   useEffect(() => { setMore(12); }, [cg, cf, cq]);
   const news = useMemo(() => pub.filter((p) => p.isNew && p.img).slice(0, 14), [pub]);
   const famCount = (k) => pub.filter((p) => p.fam === k).length;
+  const famsOn = Object.entries(FAMILLES).filter(([k]) => famCount(k) > 0);
+  const gamCount = (g) => pub.filter((p) => p.g === g).length;
   const showFam = (k) => { setMega(false); setCg(FAMILLES[k].g); setCf(k); setCq(''); if (art) { location.hash = 'catalogue'; setTimeout(goCat, 60); } else goCat(); };
   const rayList = useMemo(() => { const f = RAYONS.find((r) => r[0] === ray)[2]; return pub.filter(f).sort((a, b) => (b.img ? 1 : 0) - (a.img ? 1 : 0)).slice(0, 14); }, [pub, ray]);
   const toggleCmp = (id) => setCmp((c) => { if (c.includes(id)) return c.filter((x) => x !== id); if (c.length >= 3) { toast('Comparez jusqu’à 3 articles à la fois'); return c; } return [...c, id]; });
@@ -183,8 +185,8 @@ export default function Site({ store, toast, openProduct, openQuote, art, addToQ
         <nav>
           <div className={`mg ${mega ? 'open' : ''}`} onPointerEnter={(e) => e.pointerType === 'mouse' && setMega(true)} onPointerLeave={() => setMega(false)} onKeyDown={(e) => { if (e.key === 'Escape') setMega(false); }}>
             <button type="button" className="mg-b" aria-expanded={mega} onClick={() => setMega(!mega)}>Produits <i aria-hidden="true">▾</i></button>
-            <div className="mg-p" role="menu">
-              {Object.entries(GAMMES).map(([g, gm]) => <div key={g} style={{ '--c': gm.c }}><b>{gm.n}</b>{Object.entries(FAMILLES).filter(([, f]) => f.g === g).map(([k, f]) => <button type="button" role="menuitem" key={k} onClick={() => showFam(k)}><Svg html={ICONS[f.icon]} />{f.n}</button>)}</div>)}
+            <div className="mg-p" role="menu" style={{ '--n': Object.keys(GAMMES).filter((g) => gamCount(g)).length }}>
+              {Object.entries(GAMMES).filter(([g]) => gamCount(g)).map(([g, gm]) => <div key={g} style={{ '--c': gm.c }}><b>{gm.n}</b>{famsOn.filter(([, f]) => f.g === g).map(([k, f]) => <button type="button" role="menuitem" key={k} onClick={() => showFam(k)}><Svg html={ICONS[f.icon]} />{f.n}</button>)}</div>)}
               <a className="mg-all" href="#catalogue" onClick={() => setMega(false)}>Tout le catalogue · {pub.length} articles, {nFiches} fiches techniques →</a>
             </div>
           </div>
@@ -235,7 +237,7 @@ export default function Site({ store, toast, openProduct, openQuote, art, addToQ
             {SLIDES.map((s, i) => <article key={i} className="sl" style={{ '--c': s.c }}>
               <Photo name={s.photo} style={{ '--c': s.c }} />
               <div className="sl-in"><span className="sl-k">{s.k}</span><h2>{s.t}</h2><p>{s.d}</p>
-                {s.fam ? <button className="btn b-ylw" onClick={() => showFam(s.fam)}>{s.cta}</button> : <a className="btn b-ylw" href={s.href}>{s.cta}</a>}</div>
+                {s.fam && famCount(s.fam) ? <button className="btn b-ylw" onClick={() => showFam(s.fam)}>{s.cta}</button> : s.fam ? <button className="btn b-ylw" onClick={openQuote}>Demander un devis</button> : <a className="btn b-ylw" href={s.href}>{s.cta}</a>}</div>
               <span className="sl-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}<small>/{String(SLIDES.length).padStart(2, '0')}</small></span>
             </article>)}
           </Carousel>
@@ -253,7 +255,7 @@ export default function Site({ store, toast, openProduct, openQuote, art, addToQ
           <h2 className="rv">Nos catégories phares.</h2>
           <p className="lead rv">De la tête aux pieds, du chantier à la raffinerie : choisissez une famille, chaque article a sa fiche technique à télécharger.</p>
           <Carousel label="Catégories de produits" className="car-cats">
-            {Object.entries(FAMILLES).map(([k, f], i) => { const n = famCount(k); const im = pub.filter((p) => p.fam === k && p.img).slice(0, 2); return (
+            {famsOn.map(([k, f], i) => { const n = famCount(k); const im = pub.filter((p) => p.fam === k && p.img).slice(0, 2); return (
               <button key={k} className="cat" style={{ '--c': GAMMES[f.g].c, '--i': i }} onClick={() => showFam(k)}>
                 <span className="ci"><Svg html={ICONS[f.icon]} /></span>
                 <span className="cn">{f.n}</span>
@@ -284,7 +286,7 @@ export default function Site({ store, toast, openProduct, openQuote, art, addToQ
 
         <section className="band rayons" id="rayons"><div className="wrap">
           <div className="ray-hd"><div><span className="kick">En rayon</span><h2 className="rv">Les produits les plus demandés.</h2></div>
-            <div className="chips" role="tablist" aria-label="Rayons">{RAYONS.map(([k, n]) => <button key={k} role="tab" className="chip sm" aria-selected={ray === k} aria-pressed={ray === k} onClick={() => setRay(k)}>{n}</button>)}</div>
+            <div className="chips" role="tablist" aria-label="Rayons">{RAYONS.filter((r) => pub.some(r[2])).map(([k, n]) => <button key={k} role="tab" className="chip sm" aria-selected={ray === k} aria-pressed={ray === k} onClick={() => setRay(k)}>{n}</button>)}</div>
           </div>
           <Carousel key={ray} label={RAYONS.find((r) => r[0] === ray)[1]} className="car-prod">{rayList.map(card)}</Carousel>
         </div></section>
@@ -299,7 +301,7 @@ export default function Site({ store, toast, openProduct, openQuote, art, addToQ
                   <div>
                     <span className="k">{g.k}</span><h3>{g.n}</h3>
                     <ul>{g.list.map((x) => <li key={x}>{x}</li>)}</ul>
-                    <button className={`btn ${k === 'gaz' ? 'b-ink' : 'b-ylw'}`} onClick={() => { setCg(k); setCf('all'); setCq(''); goCat(); }}>Voir les {n} produit{n > 1 ? 's' : ''}</button>
+                    {n ? <button className={`btn ${k === 'gaz' ? 'b-ink' : 'b-ylw'}`} onClick={() => { setCg(k); setCf('all'); setCq(''); goCat(); }}>Voir les {n} produit{n > 1 ? 's' : ''}</button> : <button className={`btn ${k === 'gaz' ? 'b-ink' : 'b-ylw'}`} onClick={openQuote}>Demander un devis</button>}
                   </div>
                   <div className="media"><Photo name={g.photo} style={{ '--c': g.c }} /><div className="sig"><Svg html={SIGNS[k]} /></div></div>
                 </article>
@@ -313,7 +315,7 @@ export default function Site({ store, toast, openProduct, openQuote, art, addToQ
           <p className="lead rv">Ouvrez un article pour voir ses caractéristiques et télécharger sa fiche technique, puis ajoutez-le à votre demande de devis : nous répondons avec prix, délais et tailles disponibles.</p>
           <div className="ctop">
             <div className="chips" role="group" aria-label="Filtrer par gamme">
-              {[['all', 'Tout', 'var(--ink)'], ...Object.entries(GAMMES).map(([k, g]) => [k, g.n, g.c])].map(([k, n, c]) => (
+              {[['all', 'Tout', 'var(--ink)'], ...Object.entries(GAMMES).filter(([k]) => gamCount(k)).map(([k, g]) => [k, g.n, g.c])].map(([k, n, c]) => (
                 <button key={k} className="chip" style={{ '--c': c }} aria-pressed={cg === k} onClick={() => { setCg(k); setCf('all'); }}>{k !== 'all' && <i />}{n}</button>
               ))}
             </div>
@@ -386,7 +388,7 @@ export default function Site({ store, toast, openProduct, openQuote, art, addToQ
             <p className="rv" style={{ color: 'var(--mut)' }}><span className="ph">Année de création, effectif, agréments et clients de référence : à compléter avec ATS.</span></p>
           </div>
           <div className="ab-k">
-            {[[pub.length, 'articles en ligne'], [Object.keys(FAMILLES).length, 'familles de produits'], [nFiches, 'fiches techniques'], [BRANDS.length, 'marques distribuées']].map(([n, l]) => <div key={l} className="rv"><b>{n}</b><span>{l}</span></div>)}
+            {[[pub.length, 'articles en ligne'], [famsOn.length, 'familles de produits'], [nFiches, 'fiches techniques'], [BRANDS.length, 'marques distribuées']].map(([n, l]) => <div key={l} className="rv"><b>{n}</b><span>{l}</span></div>)}
           </div>
           <ul className="ab-e">
             {[['Conseil', 'Analyse des risques poste par poste et choix du bon équipement, sur site si besoin.'], ['Conformité', 'Des produits certifiés EN et ISO, avec la fiche technique du fabricant pour vos dossiers HSE.'], ['Livraison', 'Partout en Côte d’Ivoire, sur chantier comme en usine.'], ['Après-vente', 'Vérification des extincteurs, étalonnage des détecteurs, remplissage des ARI, formation.']].map(([t, d], i) => <li key={t} className="rv" style={{ '--i': i }}><b>{t}</b><span>{d}</span></li>)}
@@ -466,7 +468,7 @@ export default function Site({ store, toast, openProduct, openQuote, art, addToQ
       <footer className="band ft"><div className="wrap">
         <div className="fgrid">
           <div><a className="logo" href="#top" style={{ marginBottom: 10 }}><span className="ph">ProtectAssur</span></a><p>Votre partenaire sécurité en Côte d'Ivoire : EPI, incendie, détection de gaz, secours, maintenance et formation.</p></div>
-          <div><h4>Produits</h4><ul>{['chaussures', 'vetements', 'gants', 'antichute', 'ari', 'detect', 'incendie', 'detfeu', 'signal'].map((k) => <li key={k}><a href="#catalogue" onClick={() => showFam(k)}>{FAMILLES[k].n}</a></li>)}</ul></div>
+          <div><h4>Produits</h4><ul>{famsOn.map(([k]) => k).map((k) => <li key={k}><a href="#catalogue" onClick={() => showFam(k)}>{FAMILLES[k].n}</a></li>)}</ul></div>
           <div><h4>Services</h4><ul><li><a href="#services">Étalonnage des détecteurs</a></li><li><a href="#services">Remplissage ARI</a></li><li><a href="#services">Extincteurs</a></li><li><a href="#services">Formation</a></li><li><a href="#services">Audit de site</a></li></ul></div>
           <div><h4>Entreprise</h4><ul><li><a href="#apropos">Qui sommes-nous</a></li><li><a href="#conseils">Conseils</a></li><li><a href="#secteurs">Secteurs</a></li><li><a href="#contact">Contact</a></li><li><span className="ph">Facebook · LinkedIn · TikTok</span></li></ul></div>
         </div>

@@ -23,7 +23,7 @@ export const FAMILLES = {
 };
 
 // Marques distribuées (d'après les fiches techniques fournies)
-export const BRANDS = ['Honeywell', 'MTS', 'Puma Safety', 'Albatros', 'Bata Industrials', 'Bisley', 'Portwest', 'Sacobel', 'ATG', 'Kratos Safety', 'Auboueix', 'Dräger', 'MSA', 'Coverguard', 'Safety Jogger', 'Kask', 'Red Wing', 'POK', 'Mobiak', 'Bayard'];
+export const BRANDS = ['Honeywell', 'MTS', 'Puma Safety', 'Albatros', 'Bata Industrials', 'Bisley', 'Portwest', 'Sacobel', 'ATG', 'Kratos Safety', 'Auboueix', 'Footguard', 'Bacou-Dalloz', 'Dräger', 'MSA', 'Coverguard', 'Safety Jogger', 'Kask', 'Red Wing', 'POK', 'Mobiak', 'Bayard'];
 
 // Marquages des chaussures (EN ISO 20345:2022, et anciens codes 2011), gants, vêtements, casques
 const C = {

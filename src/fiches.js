@@ -1201,10 +1201,10 @@ export const FICHE_PRODUCTS = [
   "pub": true,
   "img": "produits/06.webp",
   "cut": true,
-  "fiche": "fiche technique/ATLASOVERCAP.PDF",
+  "fiche": "fiche technique/ATLASOVERCAP-09-11-26.PDF",
   "thumb": "produits/apercus/06.webp",
   "pages": 1,
-  "size": 513060,
+  "size": 472332,
   "specs": [
    [
     "Tige",
@@ -3361,6 +3361,236 @@ export const FICHE_PRODUCTS = [
    [
     "Coloris",
     "Gris-vert"
+   ]
+  ]
+ },
+ {
+  "id": 146,
+  "g": "epi",
+  "fam": "chaussures",
+  "name": "FOCUS Mid",
+  "brand": "Footguard",
+  "ref": "631910",
+  "norm": "S3 FO SR",
+  "price": 0,
+  "stock": 120,
+  "icon": "boot",
+  "feat": false,
+  "isNew": true,
+  "desc": "Chaussure de sécurité montante S3 à la norme EN ISO 20345:2022, en cuir avec embout et semelle anti-perforation acier. Semelle PU double densité résistante aux hydrocarbures (FO) et antidérapante (SR) : un modèle robuste et économique pour les chantiers, entrepôts et ateliers.",
+  "pub": true,
+  "img": "produits/46.webp",
+  "cut": true,
+  "fiche": "fiche technique/Footguard_631910, 641910 1.1ex- op.pdf",
+  "thumb": "produits/apercus/46.webp",
+  "pages": 1,
+  "size": 558274,
+  "specs": [
+   [
+    "Norme",
+    "EN ISO 20345:2022"
+   ],
+   [
+    "Embout",
+    "Acier"
+   ],
+   [
+    "Semelle anti-perforation",
+    "Acier"
+   ],
+   [
+    "Tige",
+    "Cuir"
+   ],
+   [
+    "Doublure",
+    "Textile maille (mesh)"
+   ],
+   [
+    "Première de propreté",
+    "EVA"
+   ],
+   [
+    "Semelle",
+    "PU/PU double densité"
+   ],
+   [
+    "Coloris",
+    "Noir"
+   ],
+   [
+    "Pointures",
+    "35 à 48"
+   ],
+   [
+    "Conditionnement",
+    "10 paires par carton"
+   ]
+  ],
+  "facts": [
+   [
+    "Type",
+    "Montante"
+   ],
+   [
+    "Pointures",
+    "35-48"
+   ]
+  ]
+ },
+ {
+  "id": 147,
+  "g": "epi",
+  "fam": "chaussures",
+  "name": "FOCUS Low",
+  "brand": "Footguard",
+  "ref": "641910",
+  "norm": "S3 FO SR",
+  "price": 0,
+  "stock": 120,
+  "icon": "boot",
+  "feat": false,
+  "isNew": true,
+  "desc": "Version basse de la FOCUS : chaussure de sécurité S3 en cuir, embout et semelle anti-perforation acier, semelle PU double densité résistante aux hydrocarbures et antidérapante. Pour la logistique, la maintenance et l'industrie.",
+  "pub": true,
+  "img": "produits/47.webp",
+  "cut": true,
+  "fiche": "fiche technique/Footguard_631910, 641910 1.1ex- op.pdf",
+  "thumb": "produits/apercus/46.webp",
+  "pages": 1,
+  "size": 558274,
+  "specs": [
+   [
+    "Norme",
+    "EN ISO 20345:2022"
+   ],
+   [
+    "Embout",
+    "Acier"
+   ],
+   [
+    "Semelle anti-perforation",
+    "Acier"
+   ],
+   [
+    "Tige",
+    "Cuir"
+   ],
+   [
+    "Doublure",
+    "Textile maille (mesh)"
+   ],
+   [
+    "Première de propreté",
+    "EVA"
+   ],
+   [
+    "Semelle",
+    "PU/PU double densité"
+   ],
+   [
+    "Coloris",
+    "Noir"
+   ],
+   [
+    "Pointures",
+    "35 à 48"
+   ],
+   [
+    "Conditionnement",
+    "10 paires par carton"
+   ]
+  ],
+  "facts": [
+   [
+    "Type",
+    "Basse"
+   ],
+   [
+    "Pointures",
+    "35-48"
+   ]
+  ]
+ },
+ {
+  "id": 148,
+  "g": "epi",
+  "fam": "chaussures",
+  "name": "NTL Maxi Boot S3 HRO",
+  "brand": "Bacou-Dalloz",
+  "ref": "62 135 03",
+  "norm": "S3 HRO",
+  "price": 0,
+  "stock": 40,
+  "icon": "boot",
+  "feat": false,
+  "isNew": true,
+  "desc": "Chaussure de sécurité montante S3 HRO en cuir pleine fleur grainé, fabrication vulcanisée. Semelle caoutchouc résistante à la chaleur de contact (plus de 200 °C), aux huiles, aux carburants et aux agents chimiques courants, avec amortisseur de choc au talon. Pour la soudure, les enrobés et l'industrie lourde.",
+  "pub": true,
+  "img": "produits/48.webp",
+  "cut": true,
+  "fiche": "fiche technique/Nit'Lite Maxi Boot S3 HRO (3).pdf",
+  "thumb": "produits/apercus/48.webp",
+  "pages": 4,
+  "size": 148385,
+  "specs": [
+   [
+    "Tige",
+    "Cuir pleine fleur grainé, épaisseur 2 à 2,2 mm, soufflet et revers cuir"
+   ],
+   [
+    "Protège-malléoles",
+    "Cuir pleine fleur"
+   ],
+   [
+    "Fermeture",
+    "Œillets"
+   ],
+   [
+    "Première de propreté",
+    "Complète, antistatique et antibactérienne"
+   ],
+   [
+    "Embout",
+    "Acier, traitement époxy"
+   ],
+   [
+    "Semelle",
+    "Caoutchouc butacril expansé basse densité, amortisseur de choc plus de 20 joules"
+   ],
+   [
+    "Résistance à la chaleur",
+    "Plus de 200 °C"
+   ],
+   [
+    "Résistance aux huiles",
+    "Huile ASTM n° 3 : gonflement inférieur à 5 %"
+   ],
+   [
+    "Semelle anti-perforation",
+    "Plus de 110 daN"
+   ],
+   [
+    "Norme",
+    "EN ISO 20345:2004, marquage S3 HRO"
+   ],
+   [
+    "Pointures",
+    "38 à 47"
+   ]
+  ],
+  "facts": [
+   [
+    "Type",
+    "Haute"
+   ],
+   [
+    "Fabrication",
+    "Vulcanisée"
+   ],
+   [
+    "Pointures",
+    "38-47"
    ]
   ]
  }

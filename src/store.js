@@ -3,7 +3,7 @@ import { SEED } from './data.js';
 
 // Démo : les données vivent dans le navigateur (localStorage).
 // En production, remplacez load/save par des appels à votre API (voir README).
-const KEY = 'protectassur-demo-v4';
+const KEY = 'protectassur-demo-v6';
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
 function read(key, fallback) {

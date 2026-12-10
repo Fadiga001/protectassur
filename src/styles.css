@@ -568,3 +568,5 @@ img.cut{mix-blend-mode:multiply;object-fit:contain!important;background:transpar
 @media(max-width:860px){.reas{grid-template-columns:1fr 1fr}.ab-g{grid-template-columns:minmax(0,1fr)}.ab-e{grid-template-columns:1fr 1fr}.sl-n{font-size:30px}.car-une .car-nav{position:static;margin-top:10px;background:none;backdrop-filter:none}.car-une .car-ar{color:var(--ink);border-color:var(--line)}.car-une .car-dots button{background:var(--line)}}
 @media(max-width:640px){.wa-fab span{display:none}.wa-fab{padding:14px}.cmpbar{left:12px;right:80px;transform:none;max-width:none}.cmpbar>span{display:none}@keyframes cmpin{from{transform:translateY(120%)}}.ab-e{grid-template-columns:minmax(0,1fr)}.csort{width:100%}}
 @media(prefers-reduced-motion:reduce){.wa-fab::after{display:none}.cmpbar{animation:none}}
+
+.mg-p{width:min(calc(var(--n,4) * 235px + 44px),90vw);grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
