@@ -5,6 +5,7 @@ import { nf, norm, today } from './store.js';
 import { Photo, ProductPic, Price, StockPill, Svg, Logo, FicheBtn, useReveal, Carousel } from './ui.jsx';
 import { FAMILLES, BRANDS, GUIDES, decode } from './catalog.js';
 import Article from './Article.jsx';
+import { ADMIN, CONFIG } from './config.js';
 
 const RM = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NORMS = [['EN 397', 'Casques'], ['EN 166', 'Lunettes'], ['EN 352', 'Antibruit'], ['EN 149', 'Masques FFP'], ['EN 388', 'Gants'], ['EN ISO 20471', 'Haute visibilité'], ['EN ISO 20345', 'Chaussures'], ['EN 361', 'Antichute'], ['ATEX', 'Détection de gaz'], ['EN 3', 'Extincteurs']];
@@ -222,7 +223,7 @@ export default function Site({ store, toast, openProduct, openQuote, art, addToQ
               <div className="art" id="fart" style={{ '--c': GAMMES[feat.g].c }}>{feat.img ? <ProductPic p={feat} eager /> : <Svg html={(ICONS[feat.icon] || '').replace('stroke-width="3.2"', 'stroke-width="2.6"')} />}</div>
             </>) : <p>Aucun produit publié.</p>}
           </div>
-          <div className="tile t-stat"><span style={{ fontWeight: 600 }}>Références EPI, incendie et détection disponibles</span><Counter to={3000} suffix="+" /></div>
+          <div className="tile t-stat"><span style={{ fontWeight: 600 }}>Articles en ligne, chacun avec sa fiche technique</span><Counter to={pub.length} suffix="" /></div>
           <div className="tile t-gas">
             <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="6" width="32" height="52" rx="7" fill="#fff" /><rect x="22" y="13" width="20" height="14" rx="2" fill="#7cff9a" /><circle cx="26" cy="38" r="3" fill="#0a5cb8" /><circle cx="38" cy="38" r="3" fill="#0a5cb8" /><rect x="22" y="46" width="20" height="5" rx="2" fill="#ffd21f" /></svg>
             <h3>Maintenance et étalonnage de vos détecteurs Honeywell, Dräger et MSA.</h3>
@@ -385,7 +386,7 @@ export default function Site({ store, toast, openProduct, openQuote, art, addToQ
             <span className="kick">Qui sommes-nous</span>
             <h2 className="rv">Un seul interlocuteur pour la sécurité de vos sites.</h2>
             <p className="lead rv">ProtectAssur, <span className="ph">filiale du groupe ATS</span>, équipe les entreprises ivoiriennes en protection individuelle, détection de gaz, matériel incendie et secours. Nous ne nous contentons pas de livrer : nous conseillons avant l'achat, et nous entretenons après.</p>
-            <p className="rv" style={{ color: 'var(--mut)' }}><span className="ph">Année de création, effectif, agréments et clients de référence : à compléter avec ATS.</span></p>
+            {ADMIN && <p className="rv" style={{ color: 'var(--mut)' }}><span className="ph">Année de création, effectif, agréments et clients de référence : à compléter avec ATS.</span></p>}
           </div>
           <div className="ab-k">
             {[[pub.length, 'articles en ligne'], [famsOn.length, 'familles de produits'], [nFiches, 'fiches techniques'], [BRANDS.length, 'marques distribuées']].map(([n, l]) => <div key={l} className="rv"><b>{n}</b><span>{l}</span></div>)}
@@ -428,6 +429,7 @@ export default function Site({ store, toast, openProduct, openQuote, art, addToQ
             <li><b>Adresse</b><span className={phc('addr')}>{S.addr}</span></li>
             <li><b>Horaires</b><span className={phc('hours')}>{S.hours}</span></li>
             <li><b>Livraison</b><span>Sur toute la Côte d'Ivoire</span></li>
+            {CONFIG.rc && <li><b>N° RC</b><span>{CONFIG.rc}</span></li>}
           </ul>
         </div></section>
       </main>}
@@ -467,13 +469,12 @@ export default function Site({ store, toast, openProduct, openQuote, art, addToQ
 
       <footer className="band ft"><div className="wrap">
         <div className="fgrid">
-          <div><a className="logo" href="#top" style={{ marginBottom: 10 }}><span className="ph">ProtectAssur</span></a><p>Votre partenaire sécurité en Côte d'Ivoire : EPI, incendie, détection de gaz, secours, maintenance et formation.</p></div>
+          <div><a className="logo" href="#top" style={{ marginBottom: 10 }}><Logo /></a><p>Votre partenaire sécurité en Côte d'Ivoire : EPI, incendie, détection de gaz, secours, maintenance et formation.</p></div>
           <div><h4>Produits</h4><ul>{famsOn.map(([k]) => k).map((k) => <li key={k}><a href="#catalogue" onClick={() => showFam(k)}>{FAMILLES[k].n}</a></li>)}</ul></div>
           <div><h4>Services</h4><ul><li><a href="#services">Étalonnage des détecteurs</a></li><li><a href="#services">Remplissage ARI</a></li><li><a href="#services">Extincteurs</a></li><li><a href="#services">Formation</a></li><li><a href="#services">Audit de site</a></li></ul></div>
-          <div><h4>Entreprise</h4><ul><li><a href="#apropos">Qui sommes-nous</a></li><li><a href="#conseils">Conseils</a></li><li><a href="#secteurs">Secteurs</a></li><li><a href="#contact">Contact</a></li><li><span className="ph">Facebook · LinkedIn · TikTok</span></li></ul></div>
+          <div><h4>Entreprise</h4><ul><li><a href="#apropos">Qui sommes-nous</a></li><li><a href="#conseils">Conseils</a></li><li><a href="#secteurs">Secteurs</a></li><li><a href="#contact">Contact</a></li>{Object.entries(CONFIG.social).filter(([, u]) => u).map(([n, u]) => <li key={n}><a href={u} target="_blank" rel="noopener">{n}</a></li>)}</ul></div>
         </div>
-        <div className="legal"><span>© 2026 <span className="ph">ProtectAssur SARL, RCCM à compléter</span></span><span>Site réalisé par FADIGA ISSOUF</span></div>
-        <p className="credits">Photos : <a href="https://www.pexels.com/fr-fr/">Pexels</a>, licence libre. Images produits et fiches techniques : documentation des fabricants.</p>
+        <div className="legal"><span>© {new Date().getFullYear()} {CONFIG.legal}{CONFIG.rc && <> · RC {CONFIG.rc}</>} · Siège : {CONFIG.addr}</span><span>Site réalisé par FADIGA ISSOUF</span></div>
       </div></footer>
     </>
   );

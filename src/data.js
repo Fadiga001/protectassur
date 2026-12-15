@@ -1,6 +1,7 @@
 // Données du site. Le catalogue se modifie depuis le tableau de bord.
 // Les articles issus des fiches techniques (public/fiche technique) sont dans fiches.js.
 import { FICHE_PRODUCTS } from './fiches.js';
+import { CONFIG } from './config.js';
 
 export const GAMMES = {
   epi: { n: 'Protection individuelle', c: '#0a5cb8', cls: 'c-blue', k: 'Obligation', photo: 'epi',
@@ -54,7 +55,7 @@ export const SEED = {
     { id: 'DV-1002', date: '2026-12-05', soc: 'BTP Lagune (exemple)', nom: 'S. Kacou, conducteur de travaux', tel: '+225 07 00 00 00 01', email: '', msg: 'Livraison sur le chantier du Plateau.', lines: [[112, 40], [109, 40], [123, 40]], st: 'En cours' },
     { id: 'DV-1001', date: '2026-12-02', soc: 'Minerais du Sud (exemple)', nom: 'I. Coulibaly, responsable HSE', tel: '+225 07 00 00 00 02', email: '', msg: 'Étalonnage de 12 détecteurs de gaz en plus.', lines: [[143, 30], [145, 30]], st: 'Envoyé' },
   ],
-  settings: { tel: '+225 07 00 00 00 00', mail: 'contact@protectassur.ci', addr: 'Zone industrielle, Abidjan', hours: 'Lundi au vendredi, 8 h à 18 h', wa: '2250700000000' },
+  settings: { tel: CONFIG.tel, mail: CONFIG.mail, addr: CONFIG.addr, hours: CONFIG.hours, wa: CONFIG.wa },
   avis: [],
   seq: 1003,
 };

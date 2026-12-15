@@ -75,3 +75,16 @@ public/images/             photos incluses (WebP)
 - **Accueil** : catégories phares, nouveautés qui défilent à l'horizontale, marques distribuées, guides « Conseils de nos experts », formulaire de devis avec secteur d'activité.
 - Pour ajouter une fiche « en dur » : déposer le PDF dans `public/fiche technique/`, puis dans le tableau de bord indiquer son chemin (ex. `fiche technique/XENON.pdf`).
 - En production, les PDF déposés depuis le tableau de bord (gardés dans le navigateur, IndexedDB) doivent être envoyés sur le serveur.
+
+## Mise en ligne (version de lancement)
+
+La version en ligne n'a **pas de tableau de bord** : le catalogue vient des fiches techniques (`src/fiches.js`) et les demandes de devis partent **par e-mail**.
+
+1. Ouvrez `src/config.js` et renseignez les vraies coordonnées (téléphone, e-mail, adresse, horaires, numéro WhatsApp), l'adresse qui reçoit les devis (`quoteTo`), la raison sociale et les liens des réseaux sociaux.
+2. Lancez `npm run build`, puis envoyez le contenu du dossier `dist/` chez l'hébergeur (Netlify, Vercel, OVH, o2switch… : un hébergement de fichiers statiques suffit).
+3. **Activation des devis** : envoyez une première demande de devis depuis le site en ligne. FormSubmit envoie alors un e-mail d'activation à l'adresse `quoteTo` : cliquez sur le lien. Les demandes suivantes arrivent directement dans la boîte. Vous pouvez ensuite remplacer l'adresse par l'alias fourni par FormSubmit pour la masquer.
+4. Si l'envoi automatique échoue, le visiteur peut renvoyer sa demande, déjà rédigée, par WhatsApp ou par e-mail.
+
+Ajouter une fiche technique : déposez le PDF dans `public/fiche technique`, ajoutez l'article dans `src/fiches.js` (image dans `public/produits`), puis relancez `npm run build`.
+
+Démo avec tableau de bord (données dans le navigateur, pour présentation uniquement) : `npm run dev:demo` ou `npm run build:demo`.

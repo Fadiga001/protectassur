@@ -54,10 +54,11 @@ export const StockPill = ({ p }) =>
     : p.stock <= 15 ? <span className="pill p-warn">Stock limité</span>
       : <span className="pill p-ok">En stock</span>;
 
-export const Logo = ({ text = 'ProtectAssur', ph = true }) => (
+// Logo officiel ProtectAssur (sphère violette, rayures vertes) redessiné en SVG d'après la fiche à en-tête : public/logo-protectassur*.svg
+export const Logo = ({ text = 'ProtectAssur' }) => (
   <>
-    <svg viewBox="0 0 34 38" aria-hidden="true"><path d="M17 1 32 6v11c0 10-6.5 16.5-15 20C8.5 33.5 2 27 2 17V6z" fill="#d0241b" /><path d="M17 5 28 9v8c0 7.6-4.6 12.6-11 15.6V5z" fill="#ffd21f" /><path d="m10 18 5 5 9-10" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
-    <span className={ph ? 'ph' : ''}>{text}</span>
+    <img className="logo-ic" src="logo-protectassur-icone.svg" alt="" width="38" height="38" />
+    <span className="logo-tx">{text}</span>
   </>
 );
 

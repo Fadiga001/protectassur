@@ -54,7 +54,7 @@ export default function Admin({ store, toast, toSite, setModal }) {
       <div className="ahead"><div><h2>Vue d'ensemble</h2><p className="note" style={{ margin: 0 }}>Ce que voient les visiteurs, et ce qui attend une action.</p></div><button className="btn b-red" onClick={() => editProduct(0)}>+ Nouveau produit</button></div>
       <div className="kpis">
         <div className="kpi"><span>Produits publiés</span><b>{P.filter((p) => p.pub).length}</b><span>sur {P.length} au catalogue</span></div>
-        <div className="kpi"><span>Demandes de devis nouvelles</span><b style={{ color: 'var(--red)' }}>{nq}</b><span>{db.quotes.length} au total</span></div>
+        <div className="kpi"><span>Demandes de devis nouvelles</span><b style={{ color: 'var(--redt)' }}>{nq}</b><span>{db.quotes.length} au total</span></div>
         <div className="kpi"><span>Articles avec fiche technique</span><b>{P.filter((p) => p.fiche).length}</b><span>{P.filter((p) => !p.fiche).length} sans fiche à compléter</span></div>
         <div className="kpi"><span>Stock bas (15 ou moins)</span><b>{low.length}</b><span>références à réapprovisionner</span></div>
         <div className="kpi"><span>Valeur du stock HT</span><b>{(val / 1e6).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} M</b><span>FCFA, hors prix sur devis</span></div>
@@ -85,7 +85,7 @@ export default function Admin({ store, toast, toSite, setModal }) {
           <td className="r">{p.stock}</td>
           <td><label className="sw2"><input type="checkbox" checked={p.pub} aria-label={`Publier ${p.name}`} onChange={(e) => { const v = e.target.checked; upd((x) => { x.products.find((y) => y.id === p.id).pub = v; return x; }); toast(v ? 'Produit publié sur le site' : 'Produit retiré du site'); }} /><span /></label></td>
           <td><button className="star" aria-pressed={p.feat} aria-label="Mettre en vedette" onClick={() => { const on = !p.feat; upd((x) => { x.products.forEach((y) => { y.feat = y.id === p.id ? on : false; }); return x; }); toast(on ? "Produit mis en vedette sur l'accueil" : 'Vedette retirée'); }}>★</button></td>
-          <td style={{ whiteSpace: 'nowrap' }}><button className="btn b-ghost sm" onClick={() => editProduct(p.id)}>Modifier</button> <button className="btn b-ghost sm" style={{ color: 'var(--red)' }} onClick={() => delProduct(p)}>Supprimer</button></td>
+          <td style={{ whiteSpace: 'nowrap' }}><button className="btn b-ghost sm" onClick={() => editProduct(p.id)}>Modifier</button> <button className="btn b-ghost sm" style={{ color: '#c0281e' }} onClick={() => delProduct(p)}>Supprimer</button></td>
         </tr>) : <tr><td colSpan="10" className="note">Aucun produit.</td></tr>}
       </tbody></table></div>
     </>;
@@ -112,7 +112,7 @@ export default function Admin({ store, toast, toSite, setModal }) {
     <div className="adm">
       <aside className="side">
         <a className="logo" href="#top" style={{ fontSize: 21 }} onClick={(e) => { e.preventDefault(); toSite(); }}>
-          <svg viewBox="0 0 34 38" aria-hidden="true"><path d="M17 1 32 6v11c0 10-6.5 16.5-15 20C8.5 33.5 2 27 2 17V6z" fill="#d0241b" /><path d="m10 18 5 5 9-10" fill="none" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" /></svg>Back-office
+          <img className="logo-ic" src="logo-protectassur-icone.svg" alt="" width="30" height="30" />Back-office
         </a>
         <nav>
           {[['dash', "Vue d'ensemble", I.dash], ['prod', 'Produits', I.box, db.products.length], ['quotes', 'Demandes de devis', I.quote, nq], ['avis', 'Avis clients', I.star, (db.avis || []).length], ['set', 'Coordonnées du site', I.gear]].map(([k, l, ic, n]) =>
@@ -193,7 +193,7 @@ function ProductForm({ p, onClose, onSave }) {
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
               <FicheBtn p={{ ...f, name: f.name || 'produit' }} className="btn b-ghost sm" label="Consulter" view />
               <button type="button" className="btn b-ylw sm" onClick={() => setCap(true)}>Capturer l'image</button>
-              <button type="button" className="btn b-ghost sm" style={{ color: 'var(--red)' }} onClick={() => { if (f.fiche.startsWith('idb:') && f.fiche !== p?.fiche) delFile(f.fiche.slice(4)); setF({ ...f, fiche: '', ficheName: '', size: 0 }); setCap(false); }}>Retirer</button>
+              <button type="button" className="btn b-ghost sm" style={{ color: '#c0281e' }} onClick={() => { if (f.fiche.startsWith('idb:') && f.fiche !== p?.fiche) delFile(f.fiche.slice(4)); setF({ ...f, fiche: '', ficheName: '', size: 0 }); setCap(false); }}>Retirer</button>
             </div>
           </div> : <div className="drop">
             <label htmlFor="e-pdf"><b>Joindre la fiche technique</b><span className="note">PDF du fabricant, 25 Mo maximum. Les visiteurs pourront la télécharger depuis la page de l'article.</span></label>
