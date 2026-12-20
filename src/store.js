@@ -4,7 +4,7 @@ import { ADMIN } from './config.js';
 
 // Démo : les données vivent dans le navigateur (localStorage).
 // En production, remplacez load/save par des appels à votre API (voir README).
-const KEY = 'protectassur-demo-v8';
+const KEY = 'protectassur-demo-v9';
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
 function read(key, fallback) {

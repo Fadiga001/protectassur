@@ -4,15 +4,15 @@ import { FICHE_PRODUCTS } from './fiches.js';
 import { CONFIG } from './config.js';
 
 export const GAMMES = {
-  epi: { n: 'Protection individuelle', c: '#0a5cb8', cls: 'c-blue', k: 'Obligation', photo: 'epi',
-    list: ['Chaussures et bottes de sécurité', 'Gants : coupure, chaleur, soudure', 'Vêtements de travail et haute visibilité', 'Casques, lunettes, antibruit', 'Masques filtrants et ARI', 'Harnais et antichute'] },
-  gaz: { n: 'Détection de gaz', c: '#c99a00', cls: 'c-ylw', k: 'Avertissement', photo: 'gaz',
-    list: ['Détecteurs portables mono et multigaz', 'Détection fixe, capteurs, balises', "Stations de test et d'étalonnage", 'Tubes réactifs, pièces détachées', 'Éthylotests et alcootests', 'Maintenance et étalonnage'] },
-  feu: { n: 'Incendie', c: '#d0241b', cls: 'c-red', k: 'Matériel incendie', photo: 'pompier',
-    list: ['Extincteurs eau, poudre, CO2', 'RIA, poteaux et bouches', 'Lances, tuyaux, raccords', 'Détection adressable et conventionnelle', 'Sirènes et alarmes, dont ATEX', 'Équipements de pompier'] },
-  sec: { n: 'Secours et environnement', c: '#0a8f4a', cls: 'c-grn', k: 'Condition de sécurité', photo: 'secours',
-    list: ['Trousses et armoires de secours', 'Défibrillateurs', 'Douches et lave-œil', 'Kits absorbants', 'Bouées et gilets de sauvetage', 'Signalisation, balisage, consignation'] },
+  epi: { n: 'EPI', c: '#0a5cb8', cls: 'c-blue', k: 'Protection individuelle', photo: 'epi' },
+  detfeu: { n: 'Détection incendie', c: '#d0241b', cls: 'c-red', k: 'Alarme', photo: 'industrie' },
+  feu: { n: 'Lutte contre l’incendie', c: '#d0241b', cls: 'c-red', k: 'Matériel incendie', photo: 'pompier' },
+  acc: { n: 'Accessoires', c: '#0a8f4a', cls: 'c-grn', k: 'Sécurité du site', photo: 'secours' },
+  defib: { n: 'Défibrillateur', c: '#0a8f4a', cls: 'c-grn', k: 'Premiers secours', photo: 'sante' },
+  gaz: { n: 'Détection gaz', c: '#c99a00', cls: 'c-ylw', k: 'Avertissement', photo: 'gaz' },
 };
+// Colonnes du menu Produits (comme les catégories demandées par ProtectAssur)
+export const MENU_COLS = [['epi'], ['detfeu', 'feu'], ['acc', 'defib'], ['gaz']];
 
 const s = 'fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"';
 export const ICONS = {

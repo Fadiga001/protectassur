@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { GAMMES, ICONS, SIGNS, SERVICES, SECTEURS, STEPS, MAN_BASE, MAN_LAYERS, SEED } from './data.js';
+import { GAMMES, MENU_COLS, ICONS, SIGNS, SERVICES, SECTEURS, STEPS, MAN_BASE, MAN_LAYERS, SEED } from './data.js';
 import { PHOTOS } from './photos.js';
 import { nf, norm, today } from './store.js';
 import { Photo, ProductPic, Price, StockPill, Svg, Logo, FicheBtn, useReveal, Carousel } from './ui.jsx';
@@ -14,17 +14,18 @@ const SAY = "Un casque fissuré, un détecteur jamais étalonné, une chaussure 
 // Bannière « À la une » (carrousel)
 const SLIDES = [
   { photo: 'gaz', c: '#c99a00', k: 'Service technique', t: 'Vos détecteurs de gaz testés, étalonnés, certifiés.', d: 'Maintenance des appareils Honeywell, Dräger et MSA, capteurs remplacés, certificat remis pour chaque détecteur.', cta: 'Nos services', href: '#services' },
-  { photo: 'equipe', c: '#c99a00', k: 'Dépistage', t: 'Éthylotests et tests de dépistage pour vos contrôles.', d: 'Éthylotests électroniques professionnels et tests salivaires : des contrôles rapides, sans laboratoire.', cta: 'Voir la gamme', fam: 'alcool' },
-  { photo: 'extincteurs', c: '#d0241b', k: 'Incendie', t: 'Extincteurs, RIA, poteaux : fournis, posés, vérifiés.', d: 'Du choix de l’agent extincteur à la vérification annuelle et au registre de sécurité.', cta: 'Lutte contre l’incendie', fam: 'incendie' },
+  { photo: 'equipe', c: '#c99a00', k: 'Dépistage', t: 'Éthylotests et tests de dépistage pour vos contrôles.', d: 'Éthylotests électroniques professionnels et tests salivaires : des contrôles rapides, sans laboratoire.', cta: 'Voir la gamme', fam: 'ethylo' },
+  { photo: 'extincteurs', c: '#d0241b', k: 'Incendie', t: 'Extincteurs, RIA, poteaux : fournis, posés, vérifiés.', d: 'Du choix de l’agent extincteur à la vérification annuelle et au registre de sécurité.', cta: 'Lutte contre l’incendie', fam: 'extincteurs' },
   { photo: 'hauteur', c: '#0a5cb8', k: 'Travail en hauteur', t: 'Harnais, longes, plateformes : travailler en hauteur sans tomber.', d: 'Des systèmes complets, du point d’ancrage au harnais, vérifiés avant chaque chantier.', cta: 'Voir l’antichute', fam: 'antichute' },
-  { photo: 'petrole', c: '#0a5cb8', k: 'ARI / SCBA', t: 'Appareils respiratoires isolants et remplissage des bouteilles.', d: 'Pour les espaces confinés et les sites pétroliers : appareils, bouteilles d’air et recharge.', cta: 'Voir les ARI', fam: 'ari' },
+  { photo: 'petrole', c: '#0a5cb8', k: 'ARI / SCBA', t: 'Appareils respiratoires isolants et remplissage des bouteilles.', d: 'Pour les espaces confinés et les sites pétroliers : appareils, bouteilles d’air et recharge.', cta: 'Protection respiratoire', fam: 'respi' },
 ];
 const RAYONS = [
   ['chaussures', 'Chaussures de sécurité', (p) => p.fam === 'chaussures'],
   ['epi', 'Vêtements, gants et casques', (p) => p.g === 'epi' && p.fam !== 'chaussures'],
   ['gaz', 'Détection de gaz', (p) => p.g === 'gaz'],
   ['feu', 'Lutte contre l’incendie', (p) => p.g === 'feu'],
-  ['sec', 'Secours et signalisation', (p) => p.g === 'sec'],
+  ['acc', 'Accessoires et secours', (p) => p.g === 'acc' || p.g === 'defib'],
+  ['detfeu', 'Détection incendie', (p) => p.g === 'detfeu'],
 ];
 const SORTS = [['rel', 'Pertinence'], ['az', 'Nom, de A à Z'], ['new', 'Nouveautés d’abord'], ['pdf', 'Avec fiche technique d’abord']];
 const WA_SVG = <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3z" /></svg>;
@@ -186,8 +187,8 @@ export default function Site({ store, toast, openProduct, openQuote, art, addToQ
         <nav>
           <div className={`mg ${mega ? 'open' : ''}`} onPointerEnter={(e) => e.pointerType === 'mouse' && setMega(true)} onPointerLeave={() => setMega(false)} onKeyDown={(e) => { if (e.key === 'Escape') setMega(false); }}>
             <button type="button" className="mg-b" aria-expanded={mega} onClick={() => setMega(!mega)}>Produits <i aria-hidden="true">▾</i></button>
-            <div className="mg-p" role="menu" style={{ '--n': Object.keys(GAMMES).filter((g) => gamCount(g)).length }}>
-              {Object.entries(GAMMES).filter(([g]) => gamCount(g)).map(([g, gm]) => <div key={g} style={{ '--c': gm.c }}><b>{gm.n}</b>{famsOn.filter(([, f]) => f.g === g).map(([k, f]) => <button type="button" role="menuitem" key={k} onClick={() => showFam(k)}><Svg html={ICONS[f.icon]} />{f.n}</button>)}</div>)}
+            <div className="mg-p" role="menu" style={{ '--n': MENU_COLS.length }}>
+              {MENU_COLS.map((col) => <div key={col.join()} className="mg-col">{col.map((g) => <div key={g} style={{ '--c': GAMMES[g].c }}><b>{GAMMES[g].n}</b>{Object.entries(FAMILLES).filter(([, f]) => f.g === g).map(([k, f]) => <button type="button" role="menuitem" key={k} onClick={() => showFam(k)}>{f.n}{famCount(k) ? <small>{famCount(k)}</small> : null}</button>)}</div>)}</div>)}
               <a className="mg-all" href="#catalogue" onClick={() => setMega(false)}>Tout le catalogue · {pub.length} articles, {nFiches} fiches techniques →</a>
             </div>
           </div>
@@ -292,44 +293,25 @@ export default function Site({ store, toast, openProduct, openQuote, art, addToQ
           <Carousel key={ray} label={RAYONS.find((r) => r[0] === ray)[1]} className="car-prod">{rayList.map(card)}</Carousel>
         </div></section>
 
-        <section className="band" id="gammes">
-          <div className="wrap"><h2 className="rv">Quatre univers, rangés comme vos panneaux de sécurité.</h2><p className="lead rv">Bleu pour l'obligation, jaune pour le danger, rouge pour le feu, vert pour le secours.</p></div>
-          <div className="stk">
-            {Object.entries(GAMMES).map(([k, g], i) => {
-              const n = pub.filter((p) => p.g === k).length;
-              return (
-                <article key={k} className={`sc ${g.cls}`} style={{ '--i': i }}>
-                  <div>
-                    <span className="k">{g.k}</span><h3>{g.n}</h3>
-                    <ul>{g.list.map((x) => <li key={x}>{x}</li>)}</ul>
-                    {n ? <button className={`btn ${k === 'gaz' ? 'b-ink' : 'b-ylw'}`} onClick={() => { setCg(k); setCf('all'); setCq(''); goCat(); }}>Voir les {n} produit{n > 1 ? 's' : ''}</button> : <button className={`btn ${k === 'gaz' ? 'b-ink' : 'b-ylw'}`} onClick={openQuote}>Demander un devis</button>}
-                  </div>
-                  <div className="media"><Photo name={g.photo} style={{ '--c': g.c }} /><div className="sig"><Svg html={SIGNS[k]} /></div></div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-
         <section className="band" id="catalogue" style={{ background: 'var(--soft)' }}><div className="wrap">
           <h2 className="rv">Le catalogue.</h2>
           <p className="lead rv">Ouvrez un article pour voir ses caractéristiques et télécharger sa fiche technique, puis ajoutez-le à votre demande de devis : nous répondons avec prix, délais et tailles disponibles.</p>
           <div className="ctop">
             <div className="chips" role="group" aria-label="Filtrer par gamme">
-              {[['all', 'Tout', 'var(--ink)'], ...Object.entries(GAMMES).filter(([k]) => gamCount(k)).map(([k, g]) => [k, g.n, g.c])].map(([k, n, c]) => (
+              {[['all', 'Tout', 'var(--ink)'], ...Object.entries(GAMMES).map(([k, g]) => [k, g.n, g.c])].map(([k, n, c]) => (
                 <button key={k} className="chip" style={{ '--c': c }} aria-pressed={cg === k} onClick={() => { setCg(k); setCf('all'); }}>{k !== 'all' && <i />}{n}</button>
               ))}
             </div>
             <select className="csort" value={sort} onChange={(e) => setSort(e.target.value)} aria-label="Trier les produits">{SORTS.map(([k, n]) => <option key={k} value={k}>Trier : {n}</option>)}</select>
             <div className="csearch"><input type="search" value={cq} onChange={(e) => setCq(e.target.value)} placeholder="Produit, marque, norme ou référence" aria-label="Rechercher dans le catalogue" /></div>
           </div>
-          {(() => { const fs = Object.entries(FAMILLES).filter(([k, f]) => (cg === 'all' || f.g === cg) && famCount(k)); return fs.length > 1 && (
+          {(() => { const fs = Object.entries(FAMILLES).filter(([k, f]) => (cg === 'all' ? famCount(k) : f.g === cg)); return fs.length > 1 && (
             <div className="chips fams" role="group" aria-label="Filtrer par famille">
               <button className="chip sm" aria-pressed={cf === 'all'} onClick={() => setCf('all')}>Toutes les familles</button>
-              {fs.map(([k, f]) => <button key={k} className="chip sm" aria-pressed={cf === k} onClick={() => setCf(k)}>{f.n} <small>{famCount(k)}</small></button>)}
+              {fs.map(([k, f]) => <button key={k} className="chip sm" aria-pressed={cf === k} onClick={() => setCf(k)}>{f.n}{famCount(k) ? <> <small>{famCount(k)}</small></> : null}</button>)}
             </div>); })()}
           <div className="grid">
-            {list.length ? list.slice(0, more).map(card) : <div className="empty" style={{ gridColumn: '1/-1' }}><b>Aucun produit ne correspond.</b><br />Décrivez votre besoin dans la demande de devis : nous trouvons aussi les produits hors catalogue.</div>}
+            {list.length ? list.slice(0, more).map(card) : <div className="empty" style={{ gridColumn: '1/-1' }}>{!cq && (cf !== 'all' || cg !== 'all') ? <><b>{cf !== 'all' ? FAMILLES[cf]?.n : GAMMES[cg]?.n} : disponibles sur demande.</b><br />Les fiches de cette catégorie arrivent bientôt en ligne. Dites-nous ce qu'il vous faut, nous répondons avec un devis.<br /><button className="btn b-red" style={{ marginTop: 12 }} onClick={openQuote}>Demander un devis</button></> : <><b>Aucun produit ne correspond.</b><br />Décrivez votre besoin dans la demande de devis : nous trouvons aussi les produits hors catalogue.</>}</div>}
           </div>
           <div className="cmore">
             <p className="note" style={{ margin: 0 }}>{Math.min(more, list.length)} sur {list.length} produit{list.length > 1 ? 's' : ''} · {list.filter((p) => p.fiche).length} avec fiche technique téléchargeable</p>
@@ -470,7 +452,7 @@ export default function Site({ store, toast, openProduct, openQuote, art, addToQ
       <footer className="band ft"><div className="wrap">
         <div className="fgrid">
           <div><a className="logo" href="#top" style={{ marginBottom: 10 }}><Logo /></a><p>Votre partenaire sécurité en Côte d'Ivoire : EPI, incendie, détection de gaz, secours, maintenance et formation.</p></div>
-          <div><h4>Produits</h4><ul>{famsOn.map(([k]) => k).map((k) => <li key={k}><a href="#catalogue" onClick={() => showFam(k)}>{FAMILLES[k].n}</a></li>)}</ul></div>
+          <div><h4>Produits</h4><ul>{Object.entries(GAMMES).map(([k, g]) => <li key={k}><a href="#catalogue" onClick={() => { setCg(k); setCf('all'); setCq(''); }}>{g.n}</a></li>)}</ul></div>
           <div><h4>Services</h4><ul><li><a href="#services">Étalonnage des détecteurs</a></li><li><a href="#services">Remplissage ARI</a></li><li><a href="#services">Extincteurs</a></li><li><a href="#services">Formation</a></li><li><a href="#services">Audit de site</a></li></ul></div>
           <div><h4>Entreprise</h4><ul><li><a href="#apropos">Qui sommes-nous</a></li><li><a href="#conseils">Conseils</a></li><li><a href="#secteurs">Secteurs</a></li><li><a href="#contact">Contact</a></li>{Object.entries(CONFIG.social).filter(([, u]) => u).map(([n, u]) => <li key={n}><a href={u} target="_blank" rel="noopener">{n}</a></li>)}</ul></div>
         </div>
